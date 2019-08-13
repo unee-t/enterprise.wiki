@@ -5,12 +5,14 @@ This page documents how we create new properties via the UNTE interface.
 # Things to Keep in mind:
 
 ## All properties are NOT equal.
+
 We have:
 - Level 1 properties (a Building)
 - Level 2 properties (a Flat or a sub-division of a Level 1 property like a store or a parking lot).
 - Level 3 properties (a Room or a sub-division of a Level 2 property)
 
 ## Mandatory attributes:
+
 You MUST provide some mandatory attributes when you try to create a new property. These attributes are DIFFERENT for Level 1, 2, and 3 properties.
 
 Some of the mandatory attributes are automatically provided if you use the UNTE interface. If you want to simulate things without using the UNTE interface, you need to make sure that you are providing the correct mandatory attributes or the property creation will likely fail.
@@ -30,7 +32,29 @@ IF a property is:
 2. Identified as a property that needs to be created in Unee-T
 THEN a lambda call is made to the MEFE using the MEFE API to create a new unit in the Mongo and the BZ databases.
 
-# Level 1 property:
+# Audits and logs:
+
+You can find a lot of debugging information in the UNTE database.
+
+## Lambda logs: 
+All the lambda calls made by the UNTE database are logged in the table `log_lambdas`.
+
+You can use this to replay some of the Lambda calls if needed.
+
+You can choose to replay any lamdba call if needed as the Unee-T architecture has been built to be [indepotent](https://en.wikipedia.org/wiki/Idempotence).
+
+## Analyze Performances: 
+The view `ut_analysis_mefe_api_unit_creation_time` gives you the total time it took for the Unit to be created. It measures the time difference between:
+* The date and time the request was sent out from the UNTE Database AND
+* The date and time when the UNTE Database received a confirmation that the property has been correctly created in Unee-T.
+
+## Error messages: 
+The error messages (if any) if a unit has NOT been correctly created in Unee-T are recorded in the field `mefe_api_error_message` in the table `ut_map_external_source_units`.
+
+## MEFE Unit Id of a property: 
+This information (if it exists) is available in the field `unee_t_mefe_unit_id` in the table `ut_map_external_source_units`.
+
+# Create a Level 1 property:
 
 ## The UNTE screens:
 
@@ -55,7 +79,7 @@ Go to the
 
 ## Triggers involved:
 
-# Level 2 properties:
+# Create a Level 2 properties:
 
 ## The UNTE screens
 
@@ -73,7 +97,7 @@ Go to the
 
 ## Triggers involved:
 
-# Level 3 properties:
+# Create a Level 3 properties:
 
 ## The UNTE screens
 
@@ -90,13 +114,3 @@ Go to the
 ## Views involved:
 
 ## Triggers involved:
-
-# Audits and logs:
-
-All the things that are done in the UNTE database are logged in several places:
-* Lambda logs: all the lambda calls made by the UNTE database are logged in the table `log_lambdas`.
-* Performances: The view `ut_analysis_mefe_api_unit_creation_time` gives you the total time it took for the Unit to be created. It measures the time difference between:
-  * The date and time the request was sent out from the UNTE Database AND
-  * The date and time when the UNTE Database received a confirmation that the property has been correctly created in Unee-T.
-* Error messages: The error messages (if any) if a unit has NOT been correctly created in Unee-T are recorded in the field `mefe_api_error_message` in the table `ut_map_external_source_units`.
-* MEFE Unit Id of a property: This information (if it exists) is available in the field `unee_t_mefe_unit_id` in the table `ut_map_external_source_units`.
