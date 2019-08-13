@@ -32,7 +32,14 @@ THEN a lambda call is made to the MEFE using the MEFE API to create a new unit i
 
 # Level 1 property:
 
-## The UNTE screens
+## The UNTE screens:
+
+Go to the 
+* "Manage Building" page: `.../Manage_Buildings_list.php`.
+* Click on the "Add New" button.
+* A modal window appears.
+* Fill the required information.
+* Click on Save.
 
 ## Where do we store the raw data before validation:
 
