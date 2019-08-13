@@ -90,3 +90,13 @@ Go to the
 ## Views involved:
 
 ## Triggers involved:
+
+# Audits and logs:
+
+All the things that are done in the UNTE database are logged in several places:
+* Lambda logs: all the lambda calls made by the UNTE database are logged in the table `log_lambdas`.
+* Performances: The view `ut_analysis_mefe_api_unit_creation_time` gives you the total time it took for the Unit to be created. It measures the time difference between:
+  * The date and time the request was sent out from the UNTE Database AND
+  * The date and time when the UNTE Database received a confirmation that the property has been correctly created in Unee-T.
+* Error messages: The error messages (if any) if a unit has NOT been correctly created in Unee-T are recorded in the field `mefe_api_error_message` in the table `ut_map_external_source_units`.
+* MEFE Unit Id of a property: This information (if it exists) is available in the field `unee_t_mefe_unit_id` in the table `ut_map_external_source_units`.
