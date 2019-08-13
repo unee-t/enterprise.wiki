@@ -20,17 +20,19 @@ All properties MUST be associated with a valid Unee-T Enterprise ID.
 ## Scripts and routines:
 We are using DIFFERENT scripts and DIFFERENT tables to manage and manipulate different types of properties (Level 1, 2, and 3). In other words, a building is NOT created the same way as a flat is and a room is NOT created the same way a flat is.
 
-The UNTE database schema has built-in internal controls, constraints and checks to make sure that we are not creating incorrect or incomplete records.
+The UNTE database schema has built-in internal controls, constraints, and checks to make sure that we are not creating incorrect or incomplete records.
 
-We are using Database Triggers, views and procedures to simplify and automate property creation and make sure that all is done as it should be.
+We are using Database Triggers, views, and procedures to simplify and automate property creation and make sure that all is done as it should be.
 
 ## Creation in Unee-T is done ONLY if all tests are passed:
 IF a property is:
 1. Properly created in the UNTE interface AND 
 2. Identified as a property that needs to be created in Unee-T
-THEN a lambda call is made to the MEFE using the MEFE API to create a new unit in the Mongo and in the BZ databases.
+THEN a lambda call is made to the MEFE using the MEFE API to create a new unit in the Mongo and the BZ databases.
 
 # Level 1 property:
+
+## The UNTE screens
 
 ## Where do we store the raw data before validation:
 
@@ -48,6 +50,8 @@ THEN a lambda call is made to the MEFE using the MEFE API to create a new unit i
 
 # Level 2 properties:
 
+## The UNTE screens
+
 ## Where do we store the raw data before validation:
 
 ## Mandatory information:
@@ -63,6 +67,8 @@ THEN a lambda call is made to the MEFE using the MEFE API to create a new unit i
 ## Triggers involved:
 
 # Level 3 properties:
+
+## The UNTE screens
 
 ## Where do we store the raw data before validation:
 
