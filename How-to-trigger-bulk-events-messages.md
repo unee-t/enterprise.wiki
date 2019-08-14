@@ -23,7 +23,7 @@ We can use this functionality to trigger mass assignation events and generate a 
 
 Create a brand new property.
 
-IF the property meets the criteria that the organization defined to automatically assign users to new units the a mass assignment event will automatically be created as soon as UNTE receives confirmation that the unit has been created in Unee-T.
+IF the property meets the criteria that the organization defined to automatically assign users to new units then a mass assignment event will automatically be created as soon as UNTE receives confirmation that the unit has been created in Unee-T.
 
 Example:
 * The organization has created the role "Facilities Manager" for the country "Singapore"
