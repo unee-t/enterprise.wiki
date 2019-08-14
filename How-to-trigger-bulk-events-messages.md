@@ -18,3 +18,14 @@ We can use this functionality to trigger mass assignation events and generate a 
 
 1. Create a brand new user.
 2. Pick a role that has been configured to automatically assigned a role to several properties (for example "Country Manager" if this role exists). This operation will also trigger a mass assign event for this newly created user.
+
+## Option 3 - Create a new property:
+
+Create a brand new property.
+
+IF the property meets the criteria that the organization defined to automatically assign users to new units the a mass assignment event will automatically be created as soon as UNTE receives confirmation that the unit has been created in Unee-T.
+
+Example:
+* The organization has created the role "Facilities Manager" for the country "Singapore"
+* There are several users with the role "Facilities Manager" in the country "Singapore" for that organization.
+* If you create a new property for that organization in the country "Singapore" then all the users in the role "Facilities Manager" for the country "Singapore" in that organization will automatically be given a role in that property <--- This also creates a mass assign event.
