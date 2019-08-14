@@ -37,13 +37,17 @@ THEN a lambda call is made to the MEFE using the MEFE API to create a new unit i
 You can find a lot of debugging information in the UNTE database.
 
 ## Lambda logs: 
+
 All the lambda calls made by the UNTE database are logged in the table `log_lambdas`.
 
 You can use this to replay some of the Lambda calls if needed.
 
-You can choose to replay any lamdba call if needed as the Unee-T architecture has been built to be [indepotent](https://en.wikipedia.org/wiki/Idempotence).
+You can choose to replay any lambda call if needed as the Unee-T architecture has been built to be [indepotent](https://en.wikipedia.org/wiki/Idempotence).
 
-## Analyze Performances: 
+If a lambda call is not in the table `log_lambdas` it means it was never sent by the UNTE database (or that we have a severe bug in our logging routine).
+
+## Analyze Performances:
+
 The view `ut_analysis_mefe_api_unit_creation_time` gives you the total time it took for the Unit to be created. It measures the time difference between:
 * The date and time the request was sent out from the UNTE Database AND
 * The date and time when the UNTE Database received a confirmation that the property has been correctly created in Unee-T.
