@@ -67,6 +67,7 @@ Go to the
 * Click on the "Add New" button.
 * A modal window appears.
 * Fill the required information.
+* If you want to create that building in Unee-T then you MUST make sure that the field `Create in Unee-T` is ticked.
 * Click on Save.
 
 ## Where do we store the raw data before validation:
